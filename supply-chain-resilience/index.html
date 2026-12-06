@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Supply Chain Resilience Simulator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Supply Chain Resilience Simulator</h1>
+<p class="sub">Supplier(s) → Inventory → Customers, simulated over 52 weeks with a supplier disruption.</p>
+
+<div class="card grid">
+ <div><label>Number of suppliers <b id="vN"></b></label><input id="N" type="range" min="1" max="4" value="1"></div>
+ <div><label>Safety stock (units) <b id="vS"></b></label><input id="S" type="range" min="0" max="600" step="25" value="100"></div>
+ <div><label>Disruption start (week) <b id="vT"></b></label><input id="T" type="range" min="5" max="45" value="20"></div>
+ <div><label>Disruption length (weeks) <b id="vD"></b></label><input id="D" type="range" min="0" max="16" value="6"></div>
+ <div><label>Demand variability % <b id="vV"></b></label><input id="V" type="range" min="0" max="50" value="20"></div>
+</div>
+
+<div class="card">
+ <div class="kpis">
+  <div class="kpi"><span>Fill rate</span><strong id="kF"></strong></div>
+  <div class="kpi"><span>Stock-out weeks</span><strong id="kW"></strong></div>
+  <div class="kpi"><span>Avg inventory</span><strong id="kI"></strong></div>
+  <div class="kpi"><span>Total cost</span><strong id="kC"></strong></div>
+  <div class="kpi"><span>Resilience</span><strong><span id="kR" class="rating"></span></strong></div>
+ </div>
+</div>
+
+<div class="card">
+ <canvas id="ch"></canvas>
+ <div class="leg">Blue: on-hand inventory · Dashed: weekly demand · Red band: disruption period</div>
+</div>
+
+<div class="card tbl">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+  <strong>Strategy comparison (current disruption settings)</strong>
+  <button id="cmp">Run comparison</button>
+ </div>
+ <table id="tb"></table>
+</div>
+<p class="sub">Model: lead time 2 weeks, base demand 100/week, supplier capacity 130/week split equally across suppliers, one supplier fails during the disruption. Costs: holding 1/unit/week, lost sale 5/unit, 150/week per extra supplier. Edit the CONFIG object in the script to change these.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
